@@ -8,9 +8,48 @@ package com.mycompany.gestorinventario;
  *
  * @author paolabenitezmorales
  */
+
 public class GestorInventario {
 
-    public static void main(String[] args) {
-        System.out.println("Hello World!");
+    private static final double CLIENTE_FRECUENTE_DESCUENTO = 0.05;
+    private static final double PORCENTAJE_MAXIMO = 100.0;
+
+    public double calcularPrecioFinal(double precioBase,
+            double porcentajeDescuento, boolean esClienteFrecuente) {
+
+        if (precioBase < 0) {
+            throw new IllegalArgumentException("El precio no puede ser negativo");
+        }
+
+        if (porcentajeDescuento < 0 || porcentajeDescuento > PORCENTAJE_MAXIMO) {
+            throw new IllegalArgumentException("El descuento debe estar entre 0 y 100");
+        }
+
+        double descuento = precioBase * (porcentajeDescuento / PORCENTAJE_MAXIMO);
+        double total = precioBase - descuento;
+
+        if (esClienteFrecuente) {
+            total = total - (total * CLIENTE_FRECUENTE_DESCUENTO);
+        }
+
+        return total;
+    }
+
+    public boolean hayStockSuficiente(int stockActual, int cantidadSolicitada) {
+
+        if (stockActual < 0 || cantidadSolicitada <= 0) {
+            return false;
+        }
+
+        return stockActual >= cantidadSolicitada;
+    }
+
+    public String generarCodigoLote(String categoria, int numero) {
+
+        if (categoria == null || categoria.isBlank() || numero <= 0) {
+            return null;
+        }
+
+        return categoria.trim().toUpperCase() + "-" + numero;
     }
 }
